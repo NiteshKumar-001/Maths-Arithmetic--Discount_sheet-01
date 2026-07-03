@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maths(Arithmetic) - Discount sheet-01</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f3f4f6;
+            color: #1f2937;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .quiz-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: transparent;
+        }
+
+        .quiz-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .quiz-header h1 {
+            color: #111827;
+            font-size: 28px;
+        }
+
+        .question-card {
+            background-color: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .question-text {
+            font-size: 18px;
+            font-weight: 600;
+            margin-top: 0;
+            margin-bottom: 16px;
+            line-height: 1.5;
+            white-space: pre-wrap;
+        }
+
+        .exam-tag {
+            color: #d97706;
+            font-size: 14px;
+            font-weight: 700;
+            display: block;
+            margin-top: 8px;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        @media (max-width: 600px) {
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .option-btn {
+            background-color: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 6px;
+            padding: 14px 16px;
+            font-size: 15px;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.2s ease;
+            color: #374151;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            background-color: #f3f4f6;
+            border-color: #d1d5db;
+        }
+
+        .option-btn:disabled {
+            cursor: default;
+        }
+
+        .option-btn.correct {
+            background-color: #dcfce7;
+            border-color: #86efac;
+            color: #166534;
+        }
+
+        .option-btn.wrong {
+            background-color: #fee2e2;
+            border-color: #fca5a5;
+            color: #991b1b;
+        }
+
+        .feedback-box {
+            margin-top: 16px;
+            padding: 12px 16px;
+            border-radius: 6px;
+            background-color: #eff6ff;
+            color: #1e3a8a;
+            font-size: 14px;
+            font-weight: 500;
+            display: none;
+        }
+
+        .submit-section {
+            text-align: center;
+            margin-top: 40px;
+            margin-bottom: 60px;
+            padding-top: 20px;
+            border-top: 2px solid #e5e7eb;
+        }
+
+        .submit-btn {
+            background-color: #2563eb;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            padding: 16px 32px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .submit-btn:hover {
+            background-color: #1d4ed8;
+        }
+
+        .final-score-container {
+            display: none;
+            background-color: #10b981;
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            font-size: 24px;
+            font-weight: bold;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="quiz-container">
+    <div class="quiz-header">
+        <h1>Maths(Arithmetic) - Discount sheet-01</h1>
+    </div>
+
+    <div id="quiz-list"></div>
+
+    <div class="submit-section">
+        <button class="submit-btn" id="submit-btn" onclick="showFinalScore()">Submit Quiz</button>
+        <div class="final-score-container" id="final-score-container">
+            Your Final Score: <span id="final-score">0</span> / <span id="total-score">0</span>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Data extracted from the provided text (English version only), Q1 to Q70
+    const quizData = [
+        { q: "1. The marked price of an item is 140 percent more than the discounted price. What is the percentage of the marked price?", exam: "(SSC CHSL PRE 2025)", options: ["percent 50.14", "percent 58.33", "percent 55.68", "percent 52.76"], correct: 1 },
+        { q: "2. On the occasion of Republic Day, a retail store offers a scheme where customers can avail a discount of 26% on their total purchase. If Manish buys items worth 2,050, how much money (in ₹) will he save through the scheme discount?", exam: "(SSC CGL MAINS 2024)", options: ["533", "544", "522", "511"], correct: 0 },
+        { q: "3. The marked price of a refrigerator is Rs 21600. It is sold at Rs. 19872 after allowing a certain discount. Find the discount percentage?", exam: "", options: ["8%", "15%", "12%", "5%"], correct: 0 },
+        { q: "4. The marked price of a toy truck is 8,810, and its selling price is 6,250. Find the discount percentage. (Round off the answer to two decimal places.)", exam: "[RRB GROUP - D2025]", options: ["29.06%", "39.02%", "33.08%", "32.66%"], correct: 1 },
+        { q: "5. A person purchased a saree for Rs.7710 after availing a net discount of Rs.1285. The percentage of discount, the saree shop offers, is", exam: "", options: ["14 1/7%", "14 2/7%", "14 3/7%", "14 4/7%"], correct: 0 },
+        { q: "6. A Shopkeeper offers a discount of 45% on the MRP of his goods and thus ends up selling at CP, what was % markup?", exam: "", options: ["81.81%", "80%", "77.77%", "90.9%"], correct: 0 },
+        { q: "7. What is the maximum percentage discount that a merchant can offer on his marked price, so that he ends up selling at no profit or loss, if he initially marked his goods up by 28%?", exam: "(ICAR Technician 2023)", options: ["24.275%", "22.125%", "21.875%", "23.575%"], correct: 2 },
+        { q: "8. A shopkeeper allows 28% discount on the marked price of an article and still makes a profit of 20%. If he gains Rs.30.80 on the sale of one article, then what will be the cost price of the article?", exam: "", options: ["Rs. 164", "Rs. 150.80", "Rs. 145", "Rs. 160"], correct: 1 },
+        { q: "9. The marked price of a table is 8,980. If the shopkeeper offers a discount of 19%, what is its selling price (in ₹, to the nearest rupee)?", exam: "", options: ["7,427", "7,472", "7,247", "7,274"], correct: 3 },
+        { q: "10. If the marked price of an article is 7,895 and the discount offered is 4.2%, then the selling price (in ₹) is:", exam: "(SSC GD 2025)", options: ["7,563.41", "7,635.41", "7,456.31", "7,364.51"], correct: 0 },
+        { q: "11. After a discount of 34% an article is sold for Rs.3168. What is the marked price (in Rs) of the article?", exam: "(SSC CGL 2017 PRE)", options: ["4750", "4800", "4850", "5000"], correct: 1 },
+        { q: "12. If the selling price of five Bluetooth devices is 14,430 after allowing a discount of 26% on the marked price, then the marked price of one device is:", exam: "(SSC GD 2025)", options: ["₹3,000", "₹3,900", "₹3,365", "₹2,886"], correct: 1 },
+        { q: "13. A distributor gives a discount of 12% on the marked price. If the selling price is 9240, then what will be the discount on it?", exam: "(SSC CPO 2018)", options: ["1260", "1109", "1192", "1140"], correct: 0 },
+        { q: "14. An article was sold for 2716 after offering a discount of 10.5%. If a discount of 6.5% is given, then for how much (in ₹) should it be sold?", exam: "", options: ["748", "756", "732", "675"], correct: 0 },
+        { q: "15. Ramesh purchased some items from a dealer on 19 November 2019. The bill generated was for 5,480. He had also purchased some items on 10 November 2019 having the bill value of 9,800. He cleared both the bills this time and paid the total amount in cash. If the dealer gives a scheme of 2% discount on the payments done within 10 days and 5% for the payments made in cash at the time of purchase, then find the amount paid by Ramesh on 19 November 2019.", exam: "(SSC CGL 2024 PRE)", options: ["Rs. 14850", "Rs. 14810", "Rs. 14890", "Rs. 14950"], correct: 1 },
+        { q: "16. The cost price of a TV set is Rs. 14000, and its marked price is Rs 16000. If the shopkeeper sells it at a gain of 8%, then what is the percentage rate of discount offered by him?", exam: "(SSC CHSL PRE 2025)", options: ["7.2%", "4%", "6.5%", "5.5%"], correct: 3 },
+        { q: "17. The cost price of an article is 700, and its marked price is 1,120. If the seller offers a discount of 35% on the marked price, what will be his profit percentage?", exam: "(SSC CHSL PRE 2025)", options: ["2%", "1%", "4%", "7%"], correct: 2 },
+        { q: "18. A man bought a watch for 11% discount. If he had bought it for 23% discount, he would have got the watch for Rs. 2400 less. The marked price of the watch is:", exam: "(SSC CGL 2022)", options: ["Rs. 30,000", "Rs. 22,500", "Rs. 20,000", "Rs. 25,000"], correct: 2 },
+        { q: "19. A shopkeeper marked the price of a commodity at 37,000 more than the actual cost. If the shopkeeper allowed a 15% discount, it would fetch 7,500 more than if he allowed a 20% discount. Find the cost price.", exam: "(SSC MTS 2024)", options: ["₹1,23,000", "₹1,50,000", "₹1,31,000", "₹1,13,000"], correct: 3 },
+        { q: "20. Seema bought a mobile and got a discount of 18.5%. Had there been a 24% discount, she could have saved an additional 1650. How much did she pay for mobile?", exam: "", options: ["₹22,800", "₹30,000", "₹25,000", "₹24,450"], correct: 3 },
+        { q: "21. Rani bought a bag with 30% discount on the listed price. Had she not got the discount, she would have paid Rs. 82.5 extra. At what price did she buy the bag?", exam: "", options: ["Rs. 192.5", "Rs. 275", "Rs. 117.85", "CND"], correct: 0 },
+        { q: "22. A store is running a scheme for offering a discount of 12% if the customer pays instantly, and a discount of 6% if purchased through credit card. The benefit of the scheme may be split on the amount of payment, however only one discount shall be given on one item. There is no discount on any other type of transaction. Ankur purchased a shirt from the store, whose marked price was Rs. 2,200, through credit card and paid instantly for the purchase of a coat marked at Rs. 7,500. What was the total amount (in Rs.) billed?", exam: "[SSC Selection Post (Phase-XII)]", options: ["8778", "8668", "8814", "8568"], correct: 3 },
+        { q: "23. A trader buys an article at 72% of its marked price and sells it at 14% discount on its marked price. His percentage profit is:", exam: "", options: ["23 1/3%", "22 2/9%", "18%", "19 4/9%"], correct: 1 },
+        { q: "24. The marked price of an article is 40% above its cost price. If its selling price is 73 1/2% of the marked price, then the profit percentage is:", exam: "", options: ["2.7%", "2.4%", "2.9%", "3.1%"], correct: 2 },
+        { q: "25. A student bought a computer with a discount of 10% on its marked price. He sold it to another student at a price 25% more than the price at which he bought it. What percentage more than the marked price is the new selling price?", exam: "(DSSSB HEAD CLERK 2022)", options: ["11.5%", "12.5%", "9.5%", "10.5%"], correct: 1 },
+        { q: "26. A person bought an article at 30% discount on its marked price. The person then sold it at 30% profit for Rs. 427.70. What was the marked price of the article?", exam: "", options: ["Rs. 470", "Rs. 450", "Rs. 500", "Rs. 480"], correct: 0 },
+        { q: "27. A shopkeeper lists the price of a fan at 36% above its cost price and offers a 25% discount on its list price. If he earns a profit of 171, then what is the list price (in ₹) of the fan?", exam: "[RRB NTPC LEVEL 12th 2025]", options: ["11,406", "11,598", "11,628", "11,547"], correct: 2 },
+        { q: "28. The Marked Price of a headphone is 5/4 of the Cost Price and Selling Price is 19/20 of Marked Price. Find the % profit or loss.", exam: "", options: ["20.25% loss", "18.75% profit", "25% profit", "15.66% loss"], correct: 1 },
+        { q: "29. The marked price of 85 items was equal to the cost price of 153 items. The selling price of 104 items was equal to the marked price of 65 items. Calculate the percentage profit or loss from the sale of each item?", exam: "(CHSL 2023 PRE)", options: ["12.5% loss", "12.5% profit", "15% profit", "12.25% profit"], correct: 3 },
+        { q: "30. The ratio of cost price and marked price of an article is 4: 7. A discount of 20% is given on MP and the shopkeeper made a profit of Rs 80. Find the CP of the article?", exam: "(SSC CHSL PRE 2023)", options: ["Rs. 190", "Rs. 170", "Rs. 200", "Rs. 180"], correct: 2 },
+        { q: "31. Raghu bought an article for Rs. 6,800 and spent Rs. 700 on its repairs. He marked this article at 8% above the overall cost price. He sold the article for Rs. 6,480 after giving x% discount. The value of x is:", exam: "(MTS 2020)", options: ["15%", "25%", "18%", "20%"], correct: 3 },
+        { q: "32. The marked price of an article is 8440 rupees. It is sold for 7440 rupees. If there is a loss of 7%, then by what percent above the cost is the article marked?", exam: "", options: ["5", "8", "6 1/2", "5 1/2"], correct: 3 },
+        { q: "33. The marked price of an article is 15200. After allowing a discount of 23% on the marked price, a shopkeeper makes a profit of 2660. His gain percent is:", exam: "", options: ["30.86", "29.41", "27.05", "28.36"], correct: 1 },
+        { q: "34. A Rs. 1050 tin of cheese is offered at 11% discount and a Rs. 1750 tin of butter at 32% discount. If we buy 5 tins of cheese and 4 tins of butter, what is the effective discount we get (in %)?", exam: "", options: ["17", "21.5", "23", "26"], correct: 2 },
+        { q: "35. The marked prices of a pen and pencil are in the ratio of 5: 6. The shopkeeper gives an 18% discount on the pen. If the total discount on both the pen and the pencil is 12%, then the discount offered on the pencil is:", exam: "(SSC CHSL PRE 2025)", options: ["7%", "10%", "11%", "8%"], correct: 0 },
+        { q: "36. After giving a discount of Rs108 on an article a shopkeeper gains 14%. If this discount is not allowed then what will be profit %. If CP of article is 450?", exam: "", options: ["27%", "30%", "38%", "21%"], correct: 2 },
+        { q: "37. Even after reducing the marked price of a Table by Rs. 576, a shopkeeper makes a profit of 20%. If the cost price of table is Rs. 3840, what % of profit would he have made if he had sold the Table at the marked price?", exam: "", options: ["40%", "35%", "32%", "36.36%"], correct: 1 },
+        { q: "38. An item marked at 3,550 is offered at k% discount for 3,124. If the discount offered is reduced to (k-4)%, then at what price will the item be available to customers?", exam: "", options: ["₹3,249", "₹3,262", "₹3,266", "₹3,250"], correct: 2 },
+        { q: "39. The MP of an article is Rs.4370. after allowing u% discount a shopkeeper still gains v%. If no discount is allowed then he gain 35 5/7%. Find the CP of article?", exam: "", options: ["₹3450", "₹3024", "₹2940", "₹3220"], correct: 3 },
+        { q: "40. Under a sale offer for an item, Mahesh was offered 24% discount on the part of the marked price that was paid in cash, but was charged 1.5% on the part of the marked price paid through a credit card. If Mahesh paid 40% of the marked price in cash and the rest through a credit card and his total final payment was 6,391, what was the marked price of the item?", exam: "", options: ["₹7,200", "₹6,900", "₹7,050", "₹7,000"], correct: 3 },
+        { q: "41. Rohan purchased an item for which there was a 13.5% discount offered on the part of the payment made in cash and a 6.25% surcharge on the part of the payment made through a credit card. If Rohan would have paid the entire amount in cash he would have paid Rs y for the item. But he actually had to pay Rs. 40964 in all for the item, out of which Rs. 29064 was paid in cash. What is the value of y?", exam: "(IB ACIO 2023)", options: ["35700", "38752", "32988", "None"], correct: 1 },
+        { q: "42. The marked price of an article is Rs 10,927. Due festive season, a certain percentage of discount is declared. Raju buys an article at reduced price and sells it at Rs. 109,27, and makes a profit of 11.5%. What was the percentage discount offered?", exam: "(SSC CGL 2022)", options: ["10.3%", "11.3%", "11.5%", "10.9%"], correct: 0 },
+        { q: "43. A shopkeeper sells an item for Rs. 643.80 after offering a discount of 26% on its list price. Had he not offered the discount, he would have earned a profit of 16% on the cost price of the item. The cost price (in Rs.) of the item is:", exam: "(ICAR Assistant 2022)", options: ["720", "750", "780", "700"], correct: 1 },
+        { q: "44. After allowing a discount of 76%, the value of a ceiling fan is 73,330. If no discount is allowed, then the shopkeeper gains 50%. Find the cost price (in ₹) of the ceiling fan.", exam: "(RRB NTPC GRADUATE LEVEL 2025 CBT-1)", options: ["9,247", "9,248", "9,252", "9,250"], correct: 3 },
+        { q: "45. A renowned brand marked its goods at 40% above the cost price but allows a discount of 7.5% for UPI payments to the customers. What actual profit is made on a shirt, if a customer pays 1,813 to buy it using UPI?", exam: "(SSC CHSL 2023 PRE)", options: ["413", "348", "378", "393"], correct: 0 },
+        { q: "46. In a showroom, the price of a vehicle is Rs. 85,000. The customer gets a cash discount of Rs. 5,000 and gets a scratch card promising a percentage discount of 12.5% to 20%. Determine the difference between the least and maximum selling price (in Rs.) of the vehicle.", exam: "", options: ["6000", "8000", "5000", "4200"], correct: 0 },
+        { q: "47. The cost price of an article is 64% of the marked price. Calculate the gain percentage after allowing a discount of 12%.", exam: "", options: ["32.5%", "47.2%", "37.5%", "45.7%"], correct: 2 },
+        { q: "48. If a shopkeeper hikes the purchasing value of an item by 46% and gives it a discount of 46% on the face value for selling it, then what the total percentage gain or loss will it have?", exam: "(RPF S.I. 05/01/2019 Morning)", options: ["21.16% profit", "20.04% Loss", "20.04% Profit", "21.16% Loss"], correct: 3 },
+        { q: "49. If the marked price of a mat is 76% more than its cost price and a discount of 25% is announced on it, then find the profit percentage.", exam: "[RRB Group - D 2025]", options: ["32%", "29%", "35%", "34%"], correct: 0 },
+        { q: "50. A tradesman marks his goods at 24% above the cost price. He allows his customer a discount of 13% on the marked price. Find his profit percentage.", exam: "[RRB NTPC LEVEL 12th 2025]", options: ["6.48%", "8.55%", "7.88%", "5.76%"], correct: 2 },
+        { q: "51. A trader marks his goods 63% above the cost price and allows a discount of 23%. Find his profit percentage.", exam: "[SSC MTS 2025]", options: ["15.51% profit", "25.51% profit", "20.51% profit", "10.51% profit"], correct: 1 },
+        { q: "52. The marked price of a chair is 27,600, which is 25% above the cost price. It is sold at a discount of 4% on the marked price. Find the profit percentage.", exam: "", options: ["19%", "21%", "20%", "2%"], correct: 2 },
+        { q: "53. A shopkeeper marks his jackets at 18.8% above the cost price and allows the purchaser a discount of 12.5% for online payment. What profit percentage does the shopkeeper make (correct to two places of decimals)?", exam: "(SSC GD 2025)", options: ["5.27%", "2.58%", "3.95%", "4.06%"], correct: 2 },
+        { q: "54. When an article is sold at its marked price, it gives a profit of 25%. If a discount of 9.6% is allowed on the marked price, then the profit percent will be:", exam: "", options: ["16.6", "13", "15.4", "15"], correct: 1 },
+        { q: "55. A shopkeeper buys an article for Rs22500 and marks it for sale at a price that gives him 80% profit on his cost. He, however, gives a 15% discount on the MP to his customer calculate the actual % profit made by the shopkeeper?", exam: "", options: ["62%", "64%", "53%", "54%"], correct: 2 },
+        { q: "56. If the listed price of a bag is 93% more than its cost price and a discount of 59% is announced on it, then find the loss percentage.", exam: "[RRB Group - D 2025]", options: ["30.12%", "20.87%", "16.87%", "24.89%"], correct: 1 },
+        { q: "57. A retailer sells a product for A, incurring a loss of 10%. During a sale, he marks up the product by 17.5% on the cost price and provides a flat discount of 20% on the marked price. What is the percentage profit or loss for the retailer during the sale?", exam: "(SSC CHSL PRE 2025)", options: ["6% loss", "6% profit", "4% loss", "4% profit"], correct: 0 },
+        { q: "58. A table costs 2,250, which is 25% below the marked price. If the article is sold at a discount of 18% on the marked price, then what is the profit or loss per cent? (Correct to two decimal places)", exam: "", options: ["Profit of 9.33%", "Loss of 9.33%", "Profit of 8.33%", "Loss of 8.33%"], correct: 0 },
+        { q: "59. A wholesaler increases the cost price of an item by 90% while marking it. He then offers a 60% discount on this marked price but finds that he incurs a loss. If the wholesaler wants to achieve no profit and no loss, by what percentage should he change the selling price of the item? (Rounded to one decimal place.)", exam: "(RRB NTPC LEVEL 12th 2025)", options: ["31.6% increase", "32.1% decrease", "35.7% decrease", "34.5% increase"], correct: 0 },
+        { q: "60. Dev marks the price of an item in such a way, that he will gain 37.5% profit. If he offers 16.66% discount, then his gain percent will be: (calculate to two decimal places)", exam: "", options: ["15.31%", "14.58%", "16.24%", "14.32%"], correct: 1 },
+        { q: "61. A retailer buys 75 pencils at the marked price of 60 pencils from a wholesaler. If he sells these pencils by giving a discount of 6%. What is his profit percentage?", exam: "", options: ["17.5%", "15.9%", "18.2%", "16.8%"], correct: 0 },
+        { q: "62. A retailer buys 220 chocolates from a wholesaler for the marked price of 198 items. He then sells each chocolate at a discount of 3.7%. What is his profit percentage?", exam: "[SSC Selection Post (Phase-XII)]", options: ["7%", "7.2%", "6.3%", "6%"], correct: 0 },
+        { q: "63. 2/5 of the marked price of an item is equal to 4/7 of its cost price. If a discount of 15% is given on its sale, then what is the approximate profit percentage earned?", exam: "(SSC MTS 2021)", options: ["19.84%", "23.63%", "21.43%", "14.28%"], correct: 2 },
+        { q: "64. An article is marked x% above the cost price. A discount of 2/3x% is given on the marked price. If the profit is 4% of the cost price and the value of x lies between 25 and 50, then the value of 50% of x is?", exam: "(IB ACIO grade-22023)", options: ["20", "16", "12", "15"], correct: 3 },
+        { q: "65. To clear a stock of items, a seller gives an 8% discount on the marked price. He spends Rs. X on the promotion of the discount offer. His total cost of the items is Rs. 2,50,000 and the marked price is 10% more than the cost price. Finally, he earns no profit or no loss. What is the value of x?", exam: "[SSC Selection Post (Phase-XII)]", options: ["3000", "6000", "4500", "7500"], correct: 0 },
+        { q: "66. A piece of furniture is marked at 35% above its cost price. The shopkeeper gives a discount of 18% on the marked price and still earns 1,498 profit. What is the cost price of the furniture?", exam: "[RRB NTPC LEVEL 12th 2025]", options: ["₹14,000", "₹15,000", "₹16,000", "₹12,000"], correct: 1 },
+        { q: "67. The price of a table is marked 30% above its cost price. When a table was sold at a discount of 20%, a profit of Rs. 360 is earned. How much profit will be earned, if the same table was sold at a discount of 15%?", exam: "", options: ["Rs.756", "Rs.729", "Rs.810", "Rs.945"], correct: 3 },
+        { q: "68. Amit and Bilal buy goods for 1,500 and 2,000, respectively. Amit marks his goods up by y%, while Bilal marks his goods up by 2y% and offers a discount of y%. If both make the same profit, then find the value of y.", exam: "(SSC CGL 2024 Pre)", options: ["10.5", "12", "11.5", "12.5"], correct: 3 },
+        { q: "69. A pair of shoes is sold by a retailer at a 20% discount on the marked price, but the retailer still makes a 28% profit on the cost price. What is the ratio of the marked price to the cost price of the shoes?", exam: "(RRB NTPC LEVEL 12th 2025)", options: ["7:4", "8:5", "3:5", "9:7"], correct: 1 },
+        { q: "70. If the selling price of an article is 17% more than the cost price and the discount offered is 9% on the marked price of the article, then cost price is how much percent less than the marked price of article?", exam: "", options: ["23.1%", "22.22%", "25%", "18.18%"], correct: 1 },
+        { q: "71. A person marks his goods x% above the cost price and allows a discount of 30% on the marked price. If his profit is 5%, then the value of x will be:", exam: "", options: ["50", "35", "45", "60"], correct: 0 },
+        { q: "72. Goods are sold such that when a 5% discount is allowed, a profit of 33% is made. By what percentage is the list price more than the cost price?", exam: "(Group D 07/10/2022 Afternoon)", options: ["25%", "30%", "35%", "40%"], correct: 3 },
+        { q: "73. By how much above cost price should an article be marked so as to gain 17% even after allowing a 22% discount?", exam: "(RRB JE 23/05/2019 Evening)", options: ["45%", "28%", "35%", "50%"], correct: 3 },
+        { q: "74. A shopkeeper marks his goods at X% above the cost price and sells them at a discount of 35%. If he makes a profit of 69%, find the value of X.", exam: "[RRB GROUP-D 2025]", options: ["161", "160", "159", "162"], correct: 1 },
+        { q: "75. A person marks his goods x% above the cost price and allows a discount of 28% on the marked price. If his profit is 22.4%, then the value of x is:", exam: "(SSC MTS 2024)", options: ["50", "80", "30", "70"], correct: 3 },
+        { q: "76. After selling an article at a discount of 29%, the profit percentage obtained is 4%. What is the mark-up percentage (rounded off to two decimal places)?", exam: "[RRB GROUP - D 2025]", options: ["41.31%", "46.48%", "42.51%", "43.05%"], correct: 1 },
+        { q: "77. Even after a discount of q% on MP a trader gained by p%. What is the mark-up % over the CP?", exam: "", options: ["(p+q)/(q-p) × 100", "(p+q)/(100-p) × 100", "(p+q)/(100-q) × 100", "(p-q)/(100-q) × 100"], correct: 2 },
+        { q: "78. A shopkeeper marks an article x% above the cost price and sells it by allowing 30% discount on the marked price. If there is a loss of 4.8%, then what is the value of x?", exam: "", options: ["30", "40", "36", "35"], correct: 2 },
+        { q: "79. A shopkeeper sold an article at a discount of 28% on the marked price and earned a profit of 20%. Had he sold the article at marked price, what would be his profit percent?", exam: "(DSSSB ASSISTANT GRADE-III 2024)", options: ["50.5%", "58.88%", "66.67%", "52.57%"], correct: 2 },
+        { q: "80. By selling an article for Rs. 2,160. Prashant allows a 20% discount and earns 28% profit. If the article is sold without any discount, the profit will be:", exam: "(SSC CHSL PRE 2024)", options: ["55%", "60%", "65%", "50%"], correct: 1 },
+        { q: "81. The marked price of a radio is Rs. 5480. The shopkeeper allows a discount of 11% and still gains 22 3/8%. If no discount is allowed, then find his gain%.", exam: "", options: ["37.5%", "30.75%", "40%", "31.25%"], correct: 0 },
+        { q: "82. In a scheme, a shopkeeper offers 4% discount if you buy three or more products. Ritu buys three bottles of guava juice for 330. If the shopkeeper still makes a profit of 10%, find the profit he would make if had sold it without discount (rounded off to 2 decimal places).", exam: "(SSC MTS 2024)", options: ["15.74%", "14.58%", "15%", "15.28%"], correct: 1 },
+        { q: "83. The cost price and the marked price of an item are Rs. 720 and Rs. 900 respectively. When it is sold at a discount of x%, then profit is 5x/3%. What is the value of x?", exam: "", options: ["7 4/7", "8 4/7", "5 5/7", "5 4/7"], correct: 1 },
+        { q: "84. A shopkeeper sells an item by giving 25% discount on its marked price and still gains 35%. If the cost price of the item decreases by 10%, and he sells it by allowing 37.5% discount on the same marked price, then his gain percentage will be _____?", exam: "(IB ACIO grade -2 2023)", options: ["25%", "20.5%", "25.5%", "30%"], correct: 0 },
+        { q: "85. The ratio of CP and MP of an article is 8: 15. While the ratio of profit% and discount% is 25:24. The difference between profit% and discount% will be?", exam: "", options: ["1%", "1.25%", "1.33%", "1.5%"], correct: 0 },
+        { q: "86. If an article is sold on 4x% discount then it sold at 20% loss and if only x% discount is given then it sold at 25% profit. Find the value of x.", exam: "", options: ["10.74", "11.33", "14.85", "9.87"], correct: 1 },
+        { q: "87. A retailer allows a discount of 34% on the marked price and still gains 10%. If the cost price is Rs. 6000, what is the marked price?", exam: "(DELHI POLICE HEAD CONSTABLE 2025)", options: ["Rs. 9,500", "Rs. 8,000", "Rs. 10,000", "Rs. 9,000"], correct: 2 },
+        { q: "88. Anurag made a profit of 12% by selling a shirt after a discount of 21%. If the marked price of the shirt is Rs.6720, find its cost price?", exam: "", options: ["Rs. 4740", "Rs. 4800", "Rs. 5070", "Rs. 3940"], correct: 0 },
+        { q: "89. A shopkeeper marks the price of an article at 5,180. Find the cost price if after allowing a discount of 31% he still gains 5% on the cost price.", exam: "(RRB NTPC GRADUATE LEVEL 2025 CBT-1)", options: ["₹3,387", "₹3,470", "₹3,404", "₹3,376"], correct: 2 },
+        { q: "90. As part of Diwali offer, a jeweller allows a discount of 15%. Even after giving the discount, he makes a profit of 6.25%. Rani bought a gold chain which was marked at 25,000 from this jeweller. Find the cost price of the chain for the jeweller.", exam: "", options: ["₹4,000", "₹4,400", "₹5,000", "₹3,400"], correct: 0 },
+        { q: "91. A dealer purchased a water cooler for 56,000. He allows a discount of 81% on its marked price and still gains 71%. Find the marked price of the water cooler.", exam: "(RRB NTPC GRADUATE LEVEL 2025 CBT-1)", options: ["₹5,03,937", "₹5,03,908", "₹5,04,030", "₹5,04,000"], correct: 3 },
+        { q: "92. A dealer purchased a dryer for 92,000. He allows a discount of 77% on its marked price and still gains 83%. Find the marked price of the dryer.", exam: "[RRB GROUP - D 2025]", options: ["₹7,32,000", "₹7,31,858", "₹7,31,919", "₹7,31,917"], correct: 0 },
+        { q: "93. The marked price of a commodity was 23,675. The seller offered a discount of 12% on its sale and incurred a loss of 2% as a consequence. What was the cost price (in ₹) of the commodity?", exam: "(DP CONSTABLE 2023)", options: ["3300", "3280", "3350", "3275"], correct: 0 },
+        { q: "94. A shopkeeper allows 18% discount on the marked price of an article and still makes a profit of 23%. If he gains Rs18.40 on the sale of the article, then what is the marked price of the article?", exam: "", options: ["Rs. 120", "Rs. 140", "Rs. 146", "Rs. 125"], correct: 2 },
+        { q: "95. A dealer makes a profit of 40% even after giving a 26% discount on the advertised price of a bike. If he makes a profit of 5,698 on the sale of the bike, what is the advertised price (in ₹)?", exam: "[RRB GROUP - D 2025]", options: ["27,014", "26,952", "26,950", "26,846"], correct: 0 },
+        { q: "96. In a sale, a shopkeeper offers a 15% discount on clothes if you buy more than two items. Priya buys four shirts for 2040. If the shopkeeper still makes a 20% profit, find the profit the shopkeeper would make if he had sold the clothes at full price.", exam: "(SSC CHSL PRE 2025)", options: ["Rs. 600", "Rs. 700", "Rs. 800", "Rs. 900"], correct: 1 },
+        { q: "97. After allowing a 16 2/3% discount on the market price of an article, a dealer makes a profit of 40%. Marked price of article is how much rupees more than its cost price, if the cost price of the article is Rs. 8000?", exam: "", options: ["5890", "4250", "5100", "5440"], correct: 3 },
+        { q: "98. By giving a discount of 22%, a trader made a profit of 14%. If the trader had given a discount of Rs.1272 he would have incurred a loss of 15%. Find the cost price of the article.", exam: "", options: ["1872", "2210", "2340", "2080"], correct: 3 },
+        { q: "99. The list price of a refrigerator is 15,000. It is sold to a retailer after two successive discounts of 32% and 40%. The retailer wants to earn a profit of 45% on his cost after allowing a 49% discount (on its new list price) to the customer. At what price should he list the refrigerator?", exam: "", options: ["₹17,400", "₹17,412", "₹17,325", "₹17,504"], correct: 0 },
+        { q: "100. A shopkeeper purchases an artefact and marks its price up by 48%. He sells the artefact to a customer at a certain discount, thereby making a profit of 11% on the whole transaction. What is the discount % given by the shopkeeper?", exam: "", options: ["20", "25", "33.33", "30"], correct: 1 },
+        { q: "101. An item is marked 154% higher than its cost price. Even after allowing some discount, the shopkeeper earns a 27% profit. Find the discount percentage allowed by the shopkeeper.", exam: "(RRB Section Controller 2025)", options: ["50%", "53%", "48%", "47%"], correct: 0 },
+        { q: "102. The marked price of a bed is 2744, which is 31% above the cost price. If the profit percentage is 9%. Find the discount percentage. (rounded off to two decimal places)", exam: "(RRB NTPC GRADUATE LEVEL 2025)", options: ["15.52%", "18.65%", "14.59%", "16.79%"], correct: 3 },
+        { q: "103. An article is marked 27% above its cost price. If x% discount is allowed on the marked price and still there is profit of 6.68%, then what is the value of x?", exam: "", options: ["20", "12.5", "16", "15"], correct: 2 },
+        { q: "104. The marked price of an item is 1.4 times the cost price. In order to earn 23.2% profit, what percent discount can a shopkeeper allow?", exam: "(SSC CHSL PRE 2024)", options: ["13%", "17%", "15%", "12%"], correct: 3 },
+        { q: "105. The marked price of an item is 9/8 of the cost price. How much percentage discount should be offered to get a profit of 3%?", exam: "(DP CONSTABLE 2023)", options: ["5.44%", "6.44%", "8.44%", "7.44%"], correct: 2 },
+        { q: "106. On selling a watch at 3/10 of the marked price there is a loss of 16%. What will be the ratio of the marked price and cost price of the watch?", exam: "(SSC GD 2024)", options: ["19:8", "7:4", "8:5", "14:5"], correct: 3 },
+        { q: "107. A shopkeeper sold his goods at half the list price and thus lost 17%. If he had sold on the listed price, then his gain percentage would be:", exam: "(CHSL MAINS 2023)", options: ["17%", "41%", "83%", "66%"], correct: 3 },
+        { q: "108. By selling an article at 80% of its marked price, a merchant makes a loss of 12%. What is the percentage of profit that the merchant will make, if the article is sold at 95% of its marked price?", exam: "", options: ["5% profit", "5.5% profit", "5.7% profit", "4.5% profit"], correct: 3 },
+        { q: "109. By selling an article at 76% of its marked price, a trader makes a loss of 20%. What will be the profit percentage, if he sells it at 99% of its marked price?", exam: "", options: ["1 1/19%", "3 3/19%", "4 4/19%", "2 2/19%"], correct: 2 },
+        { q: "110. When an article is sold at 5 percent discount, then there is a profit of 14 percent. If the discount is 11 percent, then what will be the profit?", exam: "", options: ["7.6 percent", "8.4 percent", "6.8 percent", "7.2 percent"], correct: 2 },
+        { q: "111. A trader gains 25% when he sells an article after giving 10% discount on its marked price. If he gives 22% discount on the same marked price of the article, then his gain percentage is?", exam: "(ICAR Technician 2022)", options: ["13%", "12%", "7 9/13%", "8 1/3%"], correct: 3 },
+        { q: "112. Ramesh sells an article for 34,440, after allowing an 18% discount on the marked price and still manages to gain 40% profit. If Ramesh sold the article at a 12% discount on the marked price, then what will be his profit, correct to two places of decimals?", exam: "(SSC CHSL PRE 2024)", options: ["50.42%", "48.24%", "50.24%", "48.42%"], correct: 0 },
+        { q: "113. Giri sold a machine for Rs. 46,000 with a discount of 16% on the labelled price and made a profit of 19.7%. What would have been the profit %, if the machine was sold at 28% discount on the labelled price?", exam: "", options: ["2.6%", "2.8%", "2.5%", "3.4%"], correct: 2 },
+        { q: "114. A 45% profit is made when a discount of 45% is given on the marked price of an item. If the discount on the marked price of the same item is 50%, then what is the profit?", exam: "(CHSL 2023 PRE)", options: ["31 9/11%", "33 2/7%", "30 7/11%", "31 7/11%"], correct: 0 },
+        { q: "115. A seller incurs a loss of 4% by selling a product at 52% discount. The marked price of the product is Rs. 18000. At what percent discount the seller should sell the product so as to have a profit of 30%?", exam: "(DSSSB HEAD CLERK 2022)", options: ["36%", "32%", "28%", "35%"], correct: 3 },
+        { q: "116. When a shopkeeper allows 36% discount on the retail price of his product, he earns a profit of 8.8%. Find the discount percentage given by shopkeeper if he intended to earn 34.3% profit by selling same product?", exam: "", options: ["24%", "22%", "21%", "19%"], correct: 2 },
+        { q: "117. A dealer allows 19% discount on the marked price of an article and gains 17%. If the cost price of the article increases by 11 1/9%, how much discount percentage should he allow on the marked price so as to earn the same percentage of profit as before?", exam: "", options: ["10%", "12.5%", "10.5%", "9.09%"], correct: 0 },
+        { q: "118. A dealer sells an article by allowing a 13% discount on its marked price and gains 20%. If the cost price of the article is increased by 10%, what discount percentage should he allow now on the same marked price, so as to earn the same percentage of profit as before?", exam: "", options: ["4.3%", "3.7%", "2.5%", "5.3%"], correct: 0 },
+        { q: "119. A trader gains 25% by selling an article with 20% discount on its marked price. If the cost price of the article increases by 30%, then how much discount (in %) should he offer on the same marked price to gain 15% of profit?", exam: "", options: ["4.87%", "5.08%", "4.32%", "5.12%"], correct: 2 },
+        { q: "120. A shopkeeper gains 20% by selling an article when he gives 30% discount on its marked price. If the cost price of the article is increased by 20% and he still wants to earn a profit of 12%, then how much discount percent should he give now on the same marked price?", exam: "(ICAR Assistant 2022)", options: ["20.5%", "19.5%", "21.6%", "19.8%"], correct: 2 },
+        { q: "121. Anil buys 12 toys and marks each with the same selling price. He initially sells 8 toys at a 20% discount on the marked price. He then sells the remaining 4 toys at an additional 25% discount on the discounted price. Thus, he earns a total of 2112 and makes a profit of 10%. Without any discount, his profit percentage would have been?", exam: "", options: ["44.44", "54.54", "50", "60"], correct: 1 },
+        { q: "122. What is the discount that Rohan should offer on the remaining Rs. 8,000 of a laptop priced at Rs. 48,000, given that, he has already given a 12% discount on the first Rs. 28,000 and 8% discount on the next Rs. 12,000 to match the discount amount of 9.5% given on the total price?", exam: "(SSC CHSL PRE 2024)", options: ["Rs. 402", "Rs. 420", "Rs. 240", "Rs. 204"], correct: 2 },
+        { q: "123. A dealer marks his goods at 40% above the cost price. He sells 60% of the goods at the marked price giving 10% discount and the rest by giving 50% discount on the marked price. What is his overall profit/loss per cent?", exam: "(SSC CGL MAINS 2019)", options: ["Profit 3.6%", "Loss 2.8%", "Loss 3.6%", "Profit 2.8%"], correct: 0 },
+        { q: "124. Radha marks her goods 25% above the cost price. She sells 35% of goods at the marked price, 40% at 15% discount and the remaining at 20% discount. What is her overall percentage gain?", exam: "", options: ["10", "11.25", "12.75", "11.75"], correct: 1 },
+        { q: "125. A trader marked his goods at 32% over the cost price. He sold one-third of the stock at the marked price, one-fourth at a discount of 30% on the marked price and the rest at a discount of 35% on the marked price. What was his total gain in the entire transaction?", exam: "(ICAR Technician 2023)", options: ["3.15%", "2.85%", "4.25%", "5.05%"], correct: 1 },
+        { q: "126. Rahim marks up all Jeans in his shop 20% higher. He gave 25% discount on 2/5th of the total Jeans and 12% discount on 1/4th of the total Jeans. If Rahim gets an overall profit of 2.3%, then what percentage of discount should be given by Rahim to customers on the remaining Jeans?", exam: "", options: ["5%", "7%", "6%", "4%"], correct: 0 },
+        { q: "127. Marked price of 8 shirts is Rs. 9,600 and a discount of 15% is given on these shirts. How many shirts can be purchased in an amount of Rs. 5,100?", exam: "", options: ["3", "6", "4", "5"], correct: 3 },
+        { q: "128. A shopkeeper marks an article at 35% above its cost price and sells it by allowing 10% discount on its marked price and another cash discount of 120. If he still earns a profit of 20% (when a customer buys it on cash payment), then what is the cost price (in ₹) of the article?", exam: "", options: ["8,000", "8,500", "7,500", "9,000"], correct: 0 },
+        { q: "129. The marked price of a dress is Rs. 8610 which is 64% above the cost price. If the dress is sold at a profit of 26 2/3% then find the difference between discount given and amount of profit earned (in Rs.)?", exam: "", options: ["562.4", "560", "672", "504"], correct: 1 },
+        { q: "130. A shopkeeper allows 28% discount on MP and earn 36.36% profit. If profit earned is Rs. 1680, then find the amount of discount.", exam: "", options: ["Rs. 2800", "Rs. 2400", "Rs. 2450", "Rs. 3500"], correct: 3 },
+        { q: "131. A company allows 15% discount and gets 19% profit. If the cost of the product is increased by 12% then the MP is increased by 10% and company still gives 15% discount, then find the new profit?", exam: "", options: ["16.275%", "16.5%", "16.625%", "16.875%"], correct: 2 },
+        { q: "132. Sam bought an article at Rs. 14800. He marks up the cost of article and sells it in such a way that if he will give 46 2/3% discount, then loss occur to him is equal to profit earned by him when he will give 30% discount. Find the mark price of article.", exam: "", options: ["Rs. 24000", "Rs. 30000", "Rs. 25000", "Rs. 27000"], correct: 0 },
+        { q: "133. If Fatima sells 60 identical toys at a 40% discount on the printed price, then she makes 20% profit. Ten of these toys are destroyed in fire. While selling the rest, how much discount should be given on the printed price so that she can make the same amount of profit?", exam: "", options: ["30%", "25%", "24%", "28%"], correct: 3 },
+        { q: "134. A shopkeeper sold an item for Rs1510 after giving discount of 24 1/2% and there by incurred a loss of 10%. Had he sold the item without discount, his net profit would have been?", exam: "", options: ["Rs. 641", "Rs. 322 1/9", "Rs. 422 2/9", "Rs. 322 2/9"], correct: 3 },
+        { q: "135. If Ram purchases a fan, he gets 8% discount, however, if he purchases three fans he gets 6% on the first, 10% on the second and 12% on the third. If the price paid by the Ram for three fans is 76,800, then what will be the marked price of each fan?", exam: "(SSC CGL 2024 Pre)", options: ["₹2,400", "₹2,500", "₹2,450", "₹2,550"], correct: 1 },
+        { q: "136. A furniture establishment initially disposes of a particular dining table for Z, thereby realising a 25% profit margin. Subsequently, as a promotional strategy for a festive period, the marked price of this identical table is elevated to 1.6Z. Following this adjustment, a special concession of 20% is applied to the newly established marked price. The inquiry then seeks to ascertain the resulting percentage profit generated by the store during this specific celebratory sales period. What is the percentage profit earned by the store during the festive sale?", exam: "(SSC CGL 2025 PRE)", options: ["26%", "56%", "62%", "60%"], correct: 3 },
+        { q: "137. The mark-up %, discount% and profit % are in the ratio 16: 5:7. If article is marked at 288 Rs. higher than CP, then find the amount of discount given (in Rs).", exam: "", options: ["216", "189", "144", "162"], correct: 3 },
+        { q: "138. A shopkeeper marks up the price of his product by 60%. If he increases discount from 9.5% to 15.5%, then the profit would decrease by rupees 144. How much profit would he earn, if he gives a discount of 35% on the marked price?", exam: "", options: ["Rs. 72", "Rs. 60", "Rs. 48", "Rs. 54"], correct: 1 },
+        { q: "139. If the ratio of the mark price and selling price of an article is 13:9, and the ratio of discount given and profit earned is 6: 5 then find the selling price of the article if, cost price was Rs. 9520", exam: "", options: ["Rs. 15120", "Rs. 17010", "Rs. 13770", "Rs. 12960"], correct: 0 },
+        { q: "140. MP of a chair is 37.5% more than its CP. If SP and MP both are increased by 44 4/9% then profit becomes 3 times. If the initial MP of chair is Rs. 3850, then find initial SP of chair.", exam: "", options: ["Rs. 3600", "Rs. 4500", "Rs. 3150", "Rs. 4050"], correct: 0 },
+        { q: "141. Satish buys two articles type A at Rs 2800 and type B at Rs 8400. He sold type A article at x% profit and mark up type B article 2x% above the cost price and gave x% discount at the time of the sale. By this Satish earn overall (x-6)% profit. Find the value of x.", exam: "", options: ["15", "16", "25", "20"], correct: 3 },
+        { q: "142. CP of 20 articles is equal to SP of 16 articles. While the discount on 12 articles is equal to the profit earn on 6 articles. Find the difference between profit % and discount%.", exam: "", options: ["17.33%", "12.25%", "10.09%", "15.91%"], correct: 3 }
+    ];
+
+    let currentScore = 0;
+    const totalQuestions = quizData.length;
+    const labels = ["A. ", "B. ", "C. ", "D. "];
+
+    const quizListElement = document.getElementById("quiz-list");
+    document.getElementById("total-score").innerText = totalQuestions;
+
+    quizData.forEach((data, qIndex) => {
+        const card = document.createElement("div");
+        card.className = "question-card";
+
+        const questionText = document.createElement("h3");
+        questionText.className = "question-text";
+        
+        if (data.exam) {
+            questionText.innerHTML = `${data.q} <span class="exam-tag">${data.exam}</span>`;
+        } else {
+            questionText.innerText = data.q;
+        }
+        
+        card.appendChild(questionText);
+
+        const optionsGrid = document.createElement("div");
+        optionsGrid.className = "options-grid";
+
+        const feedbackBox = document.createElement("div");
+        feedbackBox.className = "feedback-box";
+
+        data.options.forEach((optionText, oIndex) => {
+            const btn = document.createElement("button");
+            btn.className = "option-btn";
+            btn.innerText = labels[oIndex] + optionText;
+
+            btn.onclick = () => handleAnswer(btn, oIndex, data.correct, optionsGrid, feedbackBox, data);
+            
+            optionsGrid.appendChild(btn);
+        });
+
+        card.appendChild(optionsGrid);
+        card.appendChild(feedbackBox);
+        quizListElement.appendChild(card);
+    });
+
+    function handleAnswer(selectedBtn, selectedIndex, correctIndex, optionsGrid, feedbackBox, data) {
+        const allButtons = optionsGrid.querySelectorAll(".option-btn");
+
+        allButtons.forEach(btn => btn.disabled = true);
+
+        if (selectedIndex === correctIndex) {
+            selectedBtn.classList.add("correct");
+            currentScore++;
+            feedbackBox.innerText = `Correct!`;
+        } else {
+            selectedBtn.classList.add("wrong");
+            allButtons[correctIndex].classList.add("correct");
+            feedbackBox.innerText = `Incorrect. The correct answer is ${labels[correctIndex]} ${data.options[correctIndex]}`;
+            feedbackBox.style.color = "#991b1b";
+            feedbackBox.style.backgroundColor = "#fee2e2";
+        }
+
+        feedbackBox.style.display = "block";
+    }
+
+    function showFinalScore() {
+        document.getElementById("submit-btn").style.display = "none";
+        document.getElementById("final-score").innerText = currentScore;
+        document.getElementById("final-score-container").style.display = "block";
+        
+        document.getElementById("final-score-container").scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+</script>
+
+</body>
+</html>
